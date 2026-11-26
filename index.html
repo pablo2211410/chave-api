@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança de Código com Python e IA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 17px;
+        }
+
+        nav {
+            background: #0f172a;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #1d4ed8;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        .alerta {
+            background: #fee2e2;
+            border-left: 5px solid #dc2626;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .seguro {
+            background: #dcfce7;
+            border-left: 5px solid #16a34a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #86efac;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .destaque {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            main {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Segurança de Código com Python e IA</h1>
+        <p>Aprenda a proteger suas chaves de API e desenvolver aplicações seguras.</p>
+    </header>
+
+    <nav>
+        <a href="#introducao">Introdução</a>
+        <a href="#problema">Segurança</a>
+        <a href="#solucao">Solução</a>
+        <a href="#conclusao">Conclusão</a>
+    </nav>
+
+    <main>
+
+        <section id="introducao">
+            <h2>1. Introdução</h2>
+
+            <p>
+                A inteligência artificial está cada vez mais presente
+                na programação. Com Python, podemos integrar modelos
+                de IA utilizando APIs (Interfaces de Programação
+                de Aplicações).
+            </p>
+
+            <p>
+                Porém, ao desenvolver essas aplicações, precisamos
+                ter atenção à segurança das informações,
+                principalmente das chaves de API.
+            </p>
+        </section>
+
+        <section id="problema">
+            <h2>2. O problema: chave de API exposta</h2>
+
+            <p>
+                Uma chave de API funciona como uma senha que permite
+                acessar determinado serviço. Se ela estiver exposta
+                no código, outras pessoas poderão copiá-la e utilizá-la.
+            </p>
+
+            <div class="alerta">
+                <strong>⚠ Atenção!</strong>
+                Nunca compartilhe sua chave de API diretamente
+                no código ou em repositórios públicos.
+            </div>
+
+            <p>Exemplo de código inseguro:</p>
+
+            <pre>
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key="SUA_CHAVE_EXPOSTA"
+)
+            </pre>
+
+            <p>
+                Nesse exemplo, a chave está escrita diretamente
+                no código, permitindo que qualquer pessoa com acesso
+                ao arquivo possa visualizá-la.
+            </p>
+        </section>
+
+        <section id="solucao">
+            <h2>3. Como proteger a chave de API?</h2>
+
+            <p>
+                Uma solução é utilizar o recurso Secrets do
+                Google Colab. Ele permite armazenar informações
+                confidenciais sem deixá-las expostas no notebook.
+            </p>
+
+            <ul>
+                <li>Acesse a opção Secrets no Google Colab.</li>
+                <li>Crie um novo segredo chamado OPEN_ROUTER.</li>
+                <li>Insira sua chave de API no campo de valor.</li>
+                <li>Permita o acesso do notebook ao segredo.</li>
+                <li>Utilize a variável para acessar a chave.</li>
+            </ul>
+
+            <div class="seguro">
+                <strong>✓ Código protegido!</strong>
+                Agora a chave fica armazenada no ambiente de segredos,
+                em vez de aparecer diretamente no código.
+            </div>
+
+            <p>Exemplo de código seguro:</p>
+
+            <pre>
+from openai import OpenAI
+from google.colab import userdata
+
+API_KEY = userdata.get('OPEN_ROUTER')
+
+client = OpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=API_KEY
+)
+
+response = client.responses.create(
+    model="openai/gpt-os-200-free",
+    input="Oi"
+)
+
+print(response.output_text)
+            </pre>
+        </section>
+
+        <section>
+            <h2>4. Boas práticas de segurança</h2>
+
+            <ul>
+                <li>Não exponha suas chaves de API.</li>
+                <li>Utilize variáveis de ambiente ou gerenciadores de segredos.</li>
+                <li>Não publique informações confidenciais na internet.</li>
+                <li>Revogue imediatamente chaves que tenham sido expostas.</li>
+                <li>Gere uma nova chave quando houver suspeita de vazamento.</li>
+                <li>Verifique o código antes de compartilhá-lo.</li>
+            </ul>
+        </section>
+
+        <section id="conclusao">
+            <h2>5. Conclusão</h2>
+
+            <p>
+                Proteger informações confidenciais é uma etapa
+                fundamental no desenvolvimento de aplicações
+                com inteligência artificial.
+            </p>
+
+            <p>
+                Ao utilizar Python, APIs e ferramentas como o
+                Google Colab, podemos criar projetos mais seguros,
+                eficientes e preparados para o uso real.
+            </p>
+
+            <p class="destaque">
+                Segurança também faz parte de uma boa programação!
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Projeto de Estudos - Python e Inteligência Artificial</p>
+        <p>Desenvolvido com HTML e CSS</p>
+    </footer>
+
+</body>
+</html>
